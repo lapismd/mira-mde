@@ -285,7 +285,9 @@ the Mermaid 11 KaTeX constraint; a verified plugin patch release is required
 before consumers can resolve the repaired public runtime.
 
 The user explicitly accepted one existing packed-production compiler diagnostic
-on 2026-10-31, through 2026-11-30: `@dnd-kit/svelte@0.4.0`, file
+on 2026-10-31, through 2026-11-30, and renewed it on 2026-12-09 through
+2027-01-31 for the Svelte 5.60 wording (`inside a $derived(...) instead`):
+`@dnd-kit/svelte@0.4.0`, file
 `dist/core/context/DragDropProvider.svelte`, SHA-256
 `9750aa31f409e0f6be0e70b3fef6c8d8e8e447ff25b150fbc2dd4bec4781eaab`,
 code `state_referenced_locally` and its exact `managerProp` initial-capture
