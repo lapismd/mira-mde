@@ -209,6 +209,8 @@ upgrade MUST remove vulnerable `braces` and `sprintf-js` paths rather than
 ignoring their unpatched advisories. Markdown tooling and renderer overrides
 MUST select patched devalue, brace-expansion, DOMPurify, js-yaml 5,
 markdown-it, smol-toml, source-map-js, and KaTeX releases.
+Overrides MUST also select DOMPurify 3.5 or later, Minimatch 11.0.8 or later,
+ws 8.23 or later and cross-spawn 7.1.1 or later where the audit reports them.
 Exported stylesheet dependencies belong to the owning public package's runtime
 manifest, with an isolated packed fixture checking their resolution.
 The private root's Node range MUST match Changesets 3's supported Node versions
