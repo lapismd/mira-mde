@@ -191,7 +191,13 @@
     remarkExternalLinks,
     remarkTags,
     [remarkHeadings, { ids: headingIds, prefix: headingIdPrefix }],
-    remarkDirectivesToHast,
+    [
+      remarkDirectivesToHast,
+      {
+        hasComponent: (name: string) =>
+          registeredDirectives.has(`directive:${name}`),
+      },
+    ],
     remarkFrontmatterToHast,
     remarkPositionsToData,
     ...resolvedExtensions.remarkPlugins,
@@ -259,6 +265,14 @@
     ...resolvedExtensions.components,
     ...components,
   });
+
+  const registeredDirectives = $derived(
+    new Set(
+      Object.entries(componentMap)
+        .filter(([key, value]) => key.startsWith("directive:") && value)
+        .map(([key]) => key),
+    ),
+  );
 
   const remarkRehypeOptions = $derived<RemarkRehypeOptions>({
     allowDangerousHtml: true,

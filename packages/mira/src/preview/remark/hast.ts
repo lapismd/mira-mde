@@ -2,14 +2,45 @@ import type { Root } from "mdast";
 import type { Plugin } from "unified";
 import { visit } from "unist-util-visit";
 
-export const remarkDirectivesToHast: Plugin<[], Root> = () => {
-  return (tree) => {
-    visit(tree, (node: any) => {
+export interface DirectivesToHastOptions {
+  /**
+   * Whether a renderer is registered for `directive:<name>`. Text directives
+   * without one are restored to their original source text, so prose such as
+   * `09:30` or `Note:x` is not consumed as a directive.
+   */
+  hasComponent?: (name: string) => boolean;
+}
+
+export const remarkDirectivesToHast: Plugin<
+  [DirectivesToHastOptions?],
+  Root
+> = (options = {}) => {
+  return (tree, file) => {
+    const source = String(file?.value ?? "");
+    visit(tree, (node: any, index, parent: any) => {
       if (
         node.type !== "containerDirective" &&
         node.type !== "leafDirective" &&
         node.type !== "textDirective"
       ) {
+        return;
+      }
+
+      const start = node.position?.start?.offset;
+      const end = node.position?.end?.offset;
+      if (
+        node.type === "textDirective" &&
+        !options.hasComponent?.(node.name) &&
+        parent &&
+        typeof index === "number" &&
+        typeof start === "number" &&
+        typeof end === "number"
+      ) {
+        parent.children[index] = {
+          type: "text",
+          value: source.slice(start, end),
+          position: node.position,
+        };
         return;
       }
 
