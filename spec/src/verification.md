@@ -922,7 +922,7 @@ private bundled build boundary. Source `c0902e0b` passes the full 525-unit,
 178-case interaction/axe, static/catalog and cold browser matrix, retaining the
 browser lane's existing single expected failure unchanged. Base packed runtime
 audit and both cold public hosts pass. The user approved the exact bounded
-Dnd disposition through 2026-11-30; negative guards and raw source-bound
+Dnd disposition through 2026-11-30, renewed through 2027-01-31 on 2026-12-09; negative guards and raw source-bound
 receipts verify zero development warnings and exactly one accepted production
 warning. Final six-package qualification passes at `b76eac56` (run `a455ea13`),
 with zero base audit findings and only the unchanged scoped Mermaid cohort

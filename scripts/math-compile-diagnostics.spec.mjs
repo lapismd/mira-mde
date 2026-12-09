@@ -57,7 +57,7 @@ test("accepts at most one exact warning through the approved final day and retai
     const gate = createMathCompileDiagnostics({
       mode: "production",
       evidencePath,
-      now: () => new Date("2026-11-30T23:59:59Z"),
+      now: () => new Date("2027-01-31T23:59:59Z"),
       emit: (w) => emitted.push(w),
     });
     gate(warning);
@@ -75,7 +75,7 @@ test("development, expiration and changed diagnostics remain fatal", () =>
   fixture(({ warning }) => {
     for (const options of [
       { mode: "development" },
-      { now: () => new Date("2026-12-01T00:00:00Z") },
+      { now: () => new Date("2027-02-01T00:00:00Z") },
     ]) {
       const gate = createMathCompileDiagnostics({
         mode: "production",

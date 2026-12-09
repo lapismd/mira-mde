@@ -2,7 +2,8 @@ import { createHash } from "node:crypto";
 import { readFileSync, realpathSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-// Explicit user acceptance on 2026-10-31; no other diagnostic is accepted.
+// Explicit user acceptance on 2026-10-31, renewed on 2026-12-09 for the
+// Svelte 5.60 wording; no other diagnostic is accepted.
 export const dndCompileScope = Object.freeze({
   package: "@dnd-kit/svelte",
   version: "0.4.0",
@@ -10,8 +11,8 @@ export const dndCompileScope = Object.freeze({
   sha256: "9750aa31f409e0f6be0e70b3fef6c8d8e8e447ff25b150fbc2dd4bec4781eaab",
   code: "state_referenced_locally",
   message:
-    "This reference only captures the initial value of `managerProp`. Did you mean to reference it inside a closure instead?\nhttps://svelte.dev/e/state_referenced_locally",
-  expires: "2026-11-30",
+    "This reference only captures the initial value of `managerProp`. Did you mean to reference it inside a `$derived(...)` instead?\nhttps://svelte.dev/e/state_referenced_locally",
+  expires: "2027-01-31",
 });
 
 function matchesSource(filename) {

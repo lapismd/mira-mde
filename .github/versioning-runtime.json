@@ -11,6 +11,6 @@
     ".prettierignore": "6b3e4898ff0650a917ad9c0461f1b4b2cab406a96df639b9604ebb7aec6f2190",
     "scripts/sync-release-versions.mjs": "31a4ef4041170f7be6d7c95450210dac260de9ddd72814443b4aa8ace9ff431e",
     "scripts/public-packages.mjs": "332a0359734e1862d5a9645412773589d3bdbc7f4bd8c4e630cdb0d316f98d58",
-    "pnpm-workspace.yaml": "9c5f116aa1ff65a8307393496e0f7e426a7d86469eef4692bd22447afb51bbdf"
+    "pnpm-workspace.yaml": "ede632e91d001a1c3216416e50754220d6029180eff832e779bc6fc17e26c632"
   }
 }

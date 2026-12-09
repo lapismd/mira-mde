@@ -341,3 +341,11 @@ The source-owned `.github/versioning-runtime.json` maps to this chapter with
 workflow sources. MIRA-GOV-021 keeps source qualification separate from actual
 whole-recipe proof; MIRA-GOV-022 verifies current source before notification
 App minting and again before dispatch. Neither changes activation or admission.
+
+The December 2026 audit refresh updates only the recorded `pnpm-workspace.yaml`
+digest in `.github/versioning-runtime.json`; the CLI version, version recipe and
+admission rules are unchanged.
+
+The bounded packed-production Dnd compiler-diagnostic acceptance is renewed on
+2026-12-09 through 2027-01-31 under the packages chapter; its exact scope and
+fail-closed guards are unchanged.

@@ -40,6 +40,8 @@ Dependency update PRs from the trusted LapisMD App, Dependabot or Renovate MAY s
 
 Recursive-embed qualification retains the mandatory audit under MIRA-ARCH-039. Root lint tooling resolves ESLint and markdownlint-cli's Minimatch dependency to the patched 11.x line; runtime package dependencies and public APIs are unchanged.
 
+The December 2026 audit refresh raises workspace-only overrides for DOMPurify (3.5+), Minimatch (11.0.8+), ws (8.23+) and cross-spawn (7.1.1+). Runtime package manifests and public APIs are unchanged.
+
 The directive-fence highlighting repair is internal to the existing `@lapismd/mira/codemirror` composition. Built registry-compatible archives carry the repair for isolated Notebook acceptance; no public API changes.
 
 The existing `@lapismd/mira/codemirror` base-extension entry supplies the
@@ -283,7 +285,9 @@ the Mermaid 11 KaTeX constraint; a verified plugin patch release is required
 before consumers can resolve the repaired public runtime.
 
 The user explicitly accepted one existing packed-production compiler diagnostic
-on 2026-10-31, through 2026-11-30: `@dnd-kit/svelte@0.4.0`, file
+on 2026-10-31, through 2026-11-30, and renewed it on 2026-12-09 through
+2027-01-31 for the Svelte 5.60 wording (`inside a $derived(...) instead`):
+`@dnd-kit/svelte@0.4.0`, file
 `dist/core/context/DragDropProvider.svelte`, SHA-256
 `9750aa31f409e0f6be0e70b3fef6c8d8e8e447ff25b150fbc2dd4bec4781eaab`,
 code `state_referenced_locally` and its exact `managerProp` initial-capture
