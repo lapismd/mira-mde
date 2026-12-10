@@ -1,5 +1,11 @@
 # @lapismd/mira
 
+## 0.2.1
+
+### Patch Changes
+
+- [#51](https://github.com/lapismd/mira-mde/pull/51) [`8d85584`](https://github.com/lapismd/mira-mde/commit/8d8558423bd7c584699a0420f1de4ad67ce27c1b) Thanks [@stevejuma](https://github.com/stevejuma)! - Render text directives that have no registered component as their original source text, so prose such as `09:30` or `Note:x` is no longer truncated by `remark-directive`.
+
 ## 0.2.0
 
 ### Minor Changes
