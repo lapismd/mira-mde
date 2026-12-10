@@ -44,6 +44,8 @@ The December 2026 audit refresh raises workspace-only overrides for DOMPurify (3
 
 The directive-fence highlighting repair is internal to the existing `@lapismd/mira/codemirror` composition. Built registry-compatible archives carry the repair for isolated Notebook acceptance; no public API changes.
 
+The text-directive fallback repair is internal to `@lapismd/mira` preview rendering: `remarkDirectivesToHast` gains an optional `hasComponent` option and unregistered text directives render as source text. No export is removed or renamed.
+
 The existing `@lapismd/mira/codemirror` base-extension entry supplies the
 editor-local stacking boundary required by MIRA-CSS-045. Consumers composing
 the base extensions directly receive the same containment as MiraCodeEditor;

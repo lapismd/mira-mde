@@ -17,7 +17,8 @@ export function createParser(
     .use(rehypePlugins)
     .use(rehypePropsToSvelteProps);
 
-  return (md: string) => processor.runSync(processor.parse(md)) as HastNode;
+  // Passing the source as the file lets transformers slice original text.
+  return (md: string) => processor.runSync(processor.parse(md), md) as HastNode;
 }
 
 const rehypePropsToSvelteProps: UnifiedPlugin = () => {
