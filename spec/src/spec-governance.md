@@ -348,3 +348,9 @@ admission rules are unchanged.
 The bounded packed-production Dnd compiler-diagnostic acceptance is renewed on
 2026-12-09 through 2027-01-31 under the packages chapter; its exact scope and
 fail-closed guards are unchanged.
+
+## Live intake regression evidence
+
+MIRA-GOV-003 qualification MUST test the live resolved SDK against its installed
+version rather than a historical literal. This implementation repair is separate
+from dependency-only adoption; subsequent version bumps retain the same contract.

@@ -281,3 +281,9 @@ the selected stories, falling back to the full eligible catalog when graph or
 cache evidence is unreliable. Root visual commands explicitly select
 `nested-import` baseline paths so their CLI behavior matches the Storybook host
 and portable Playwright suite.
+
+## Live dependency bootstrap
+
+The source bootstrap regression MUST compare the lockfile's resolved SDK with
+the installed SDK identity. A frozen version literal MUST NOT define the live
+installation contract; synthetic transition fixtures remain deliberately pinned.
