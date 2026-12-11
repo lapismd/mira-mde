@@ -75,6 +75,7 @@ export default defineConfig(tableRequirements(), {
     },
     markdownlint: false,
     specFirst: {
+      dependencyUpdates: true,
       mode: "mapped",
       canonicalPattern: "^spec/src/(?!SUMMARY\\.md$).+\\.md$",
       ignore: [
