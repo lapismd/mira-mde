@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { isDeepStrictEqual as equal } from "node:util";
 import semver from "semver";
 import YAML from "yaml";
+import { intakeContractSlot } from "./dependency-contract.mjs";
 import {
   verifyCatalogTransition,
   verifyImmutablePackages,
@@ -168,7 +169,11 @@ export function verifyIntake({
   const policy = JSON.parse(policyBytes),
     facts = intakeFacts(policy, files);
   for (const path of policy.chapters)
-    if (slot(documents[path], policy).managed !== intakeSlot(policy, facts))
+    if (
+      ![intakeSlot(policy, facts), intakeContractSlot(policy)].includes(
+        slot(documents[path], policy).managed,
+      )
+    )
       fail("managed source facts differ from actual inputs");
   if (!before) return facts;
   const old = intakeFacts(policy, before);
@@ -254,7 +259,12 @@ export function verifyIntake({
   for (const path of policy.chapters) {
     const a = slot(baseDocuments?.[path], policy),
       b = slot(documents[path], policy);
-    if (a.managed !== intakeSlot(policy, old) || a.outside !== b.outside)
+    if (
+      ![intakeSlot(policy, old), intakeContractSlot(policy)].includes(
+        a.managed,
+      ) ||
+      a.outside !== b.outside
+    )
       fail("manual canonical prose or stale baseline");
   }
   return facts;

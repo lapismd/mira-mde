@@ -4,6 +4,24 @@ import { readFileSync } from "node:fs";
 import YAML from "yaml";
 import { intakeFacts, intakeSlot, verifyIntake } from "./workspace-intake.mjs";
 
+test("contract-only chapters qualify an SDK patch without canonical version edits", () => {
+  const d = data(),
+    policy = JSON.parse(d.policyBytes);
+  for (const path of policy.chapters) {
+    const text = `# Contract\n\n<!-- dependency-intake:${policy.slot}:start -->\n\nDependency versions and integrity are verified from manifests and lockfiles.\nRoutine version updates do not require changes to this specification contract.\n\n<!-- dependency-intake:${policy.slot}:end -->\n`;
+    d.documents[path] = d.baseDocuments[path] = text;
+  }
+  d.changedFiles = ["package.json", "pnpm-lock.yaml"];
+  const saved = structuredClone(d.documents);
+  assert.equal(
+    verifyIntake(d).manifests["package.json"].devDependencies[sdk].version,
+    "0.2.1",
+  );
+  assert.deepEqual(d.documents, saved);
+  d.documents[policy.chapters[0]] += "Manual contract edit.\n";
+  assert.throws(() => verifyIntake(d), /canonical prose/);
+});
+
 const policyBytes = JSON.stringify({
   schemaVersion: 2,
   kind: "workspace-dependency-intake",
