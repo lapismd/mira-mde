@@ -541,3 +541,9 @@ DOM hooks follow the same hard migration: `mira-mde*`, `mira-default-ui*`, and
 Interactive Markdown gutters follow MIRA-MD-043 in [Editor and Markdown](editor-and-markdown.md): the core CodeMirror extension owns accessible controls and restores its attribute changes when removed.
 
 MIRA-MD-044 and MIRA-MD-045 govern public file-target URI normalization and the optional MiraFileAdapter.releaseAssetUrl lifecycle hook. Asset URLs returned by a host remain host-owned resources; previews release each acquired URL without interpreting its protocol.
+
+## Live development-tool identity
+
+The specification SDK resolved by the root frozen importer MUST match the
+installed SDK package. The live intake regression MUST derive its expectation
+from that package identity, preserving fixed versions in synthetic fixtures.

@@ -226,10 +226,19 @@ test("source bootstrap checks actual installed catalog without inventing an upda
     ]),
   );
   const p = JSON.parse(policyBytes);
+  const installedSdk = JSON.parse(
+    readFileSync(
+      new URL(
+        "../../node_modules/@lapismd/spec-validator/package.json",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
   assert.equal(
     intakeFacts(p, files).manifests["package.json"].devDependencies[sdk]
       .version,
-    "0.2.1",
+    installedSdk.version,
   );
 });
 
